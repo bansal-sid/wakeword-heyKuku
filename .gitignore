@@ -1,0 +1,12 @@
+.env
+env/
+*.mp3
+*.wav
+*.ogg
+*.pyc
+*.pth
+*.onnx
+.vscode
+train/models
+dataset/speech_commands_dataset
+dataset/piper_models

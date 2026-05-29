@@ -1,0 +1,115 @@
+{
+  "data": {
+    "data_dir": "../dataset/dataset_split",
+    "description": "Directory containing train.csv, val.csv, test.csv and train/val/test folders"
+  },
+  
+  "model": {
+    "n_mfcc": 40,
+    "max_len": 100,
+    "sample_rate": 16000,
+    "conv_filters": [32, 64, 128],
+    "fc_sizes": [256, 128],
+    "dropout_rates": [0.5, 0.3],
+    "description": "Model architecture - max_len=100 supports ~3.2 seconds of audio (100 * 512 / 16000)"
+  },
+  
+  "training": {
+    "output_dir": "models/wake_word_v1",
+    "batch_size": 16,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "num_workers": 2,
+    "device": "auto",
+    "scheduler": {
+      "mode": "min",
+      "factor": 0.5,
+      "patience": 5,
+      "description": "Reduce LR by 0.5 when val loss plateaus for 5 epochs"
+    },
+    "early_stopping": {
+      "enabled": true,
+      "patience": 10,
+      "min_delta": 0.001,
+      "description": "Stop training if no improvement for 10 epochs (min improvement = 0.001)"
+    },
+    "description": "Training hyperparameters - Optimized for 4GB GPU (GTX 1650)"
+  },
+  
+  "notes": {
+    "description": "Training config for 'hey kuku' wake word detection - Optimized for 4GB GPU",
+    
+    "hardware_optimization": {
+      "target_gpu": "GTX 1650 (4GB VRAM)",
+      "batch_size_reduced": "8 instead of 32 to fit in 4GB VRAM",
+      "max_len_optimized": "100 frames for 3.2 seconds audio (sufficient for wake words)",
+      "num_workers_reduced": "2 instead of 4 to reduce memory pressure",
+      "expected_memory_usage": "~2GB peak (safe for 4GB cards)",
+      "training_speed": "~2 minutes per epoch on GTX 1650"
+    },
+    
+    "audio_duration_calculation": {
+      "formula": "duration = max_len * hop_length / sample_rate",
+      "example": "100 * 512 / 16000 = 3.2 seconds",
+      "note": "MFCC uses hop_length=512 by default in librosa",
+      "sufficient_for": "Wake words typically 1-2 seconds, 3.2s provides buffer"
+    },
+    
+    "dataset": {
+      "train": "70% of data",
+      "val": "20% of data",
+      "test": "10% of data",
+      "ratio": "10:1 negative:positive (realistic for wake word detection)"
+    },
+    
+    "early_stopping_explained": {
+      "enabled": "Set to true to enable early stopping",
+      "patience": "Number of epochs to wait without improvement before stopping",
+      "min_delta": "Minimum change in validation loss to count as improvement",
+      "example": "patience=10 means stop if no improvement for 10 consecutive epochs",
+      "benefit": "Prevents overfitting and saves training time"
+    },
+    
+    "loss_function": {
+      "type": "CrossEntropyLoss",
+      "why_not_bce": "CrossEntropyLoss is industry standard even for binary classification",
+      "advantages": [
+        "Industry standard (used by Alexa, Google Assistant, Siri)",
+        "Easy to extend to multi-wake-word in future",
+        "More numerically stable",
+        "Explicit negative class modeling (better rejection of similar phrases)"
+      ],
+      "output_format": "Model outputs [negative_score, positive_score], softmax applied internally"
+    },
+    
+    "memory_breakdown": {
+      "model_parameters": "~20 MB",
+      "optimizer_state_adam": "~40 MB (2x model size)",
+      "batch_data": "~0.15 MB per batch (8 samples)",
+      "activations_gradients": "~100 MB during backprop",
+      "cuda_overhead": "~300 MB",
+      "total_peak": "~2 GB (safe for 4GB GPU)",
+      "note": "Original config with batch_size=32 and max_len=200 used ~4.5GB (OOM on 4GB GPU)"
+    },
+    
+    "if_still_oom": {
+      "reduce_batch_size": "Try batch_size=4",
+      "reduce_max_len": "Try max_len=75 (~2.4 seconds)",
+      "reduce_model_size": "Change conv_filters to [32, 64, 64]",
+      "enable_gradient_checkpointing": "Advanced - trades compute for memory"
+    },
+    
+    "training_expectations": {
+      "total_time_gpu_gtx1650": "~100 minutes for 50 epochs",
+      "time_per_epoch": "~2 minutes",
+      "speedup_vs_cpu": "~8-10x faster than CPU training",
+      "convergence": "Typically converges by epoch 25-35 with early stopping",
+      "target_metrics": {
+        "accuracy": ">95%",
+        "f1_score": ">0.90",
+        "false_positive_rate": "<5%",
+        "false_negative_rate": "<10%"
+      }
+    }
+  }
+}

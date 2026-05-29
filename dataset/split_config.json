@@ -1,0 +1,15 @@
+{
+  "input": {
+    "manifest_path": "original_data/manifest.csv"
+  },
+  "output": {
+    "output_dir": "original_split",
+    "clean_output": true
+  },
+  "split": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.2,
+    "test_ratio": 0.1,
+    "seed": 42
+  }
+}

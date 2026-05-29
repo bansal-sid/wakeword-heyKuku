@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "path": "original_recordings/wake",
+      "label": "wake",
+      "source_type": "self_recording",
+      "speaker_id": "self"
+    },
+    {
+      "path": "original_recordings/tts_output",
+      "label": "wake",
+      "source_type": "tts",
+      "speaker_id": "tts"
+    },
+    {
+      "path": "original_recordings/converted_whatsapp",
+      "label": "wake",
+      "source_type": "friend_recording",
+      "speaker_from_subfolder": true
+    },
+    {
+      "path": "original_recordings/non_wake",
+      "label": "non_wake",
+      "source_type": "self_non_wake",
+      "speaker_id": "self"
+    }
+  ],
+  "output": {
+    "output_dir": "original_data",
+    "clean_output": true
+  },
+  "audio": {
+    "sample_rate": 16000
+  }
+}

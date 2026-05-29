@@ -1,0 +1,52 @@
+{
+  "mode": "file",
+  "model_path": "models/wake_word_v1/best_model.pth",
+  "audio_path": "mix/w6.wav",
+  "threshold": 0.5,
+  
+  "microphone": {
+    "duration": 3.0,
+    "description": "Recording duration in seconds (used when mode='mic')"
+  },
+  
+  "notes": {
+    "description": "Configuration for testing wake word detection",
+    
+    "modes": {
+      "file": "Test with an audio file - uses 'audio_path' parameter",
+      "mic": "Test with microphone - uses 'microphone.duration' parameter"
+    },
+    
+    "mode_examples": {
+      "test_audio_file": {
+        "mode": "file",
+        "model_path": "models/wake_word_v1/best_model.pth",
+        "audio_path": "test_audio.wav",
+        "threshold": 0.5
+      },
+      "test_with_microphone": {
+        "mode": "mic",
+        "model_path": "models/wake_word_v1/best_model.pth",
+        "threshold": 0.5,
+        "microphone": {
+          "duration": 3.0
+        }
+      }
+    },
+    
+    "threshold_guide": {
+      "0.3": "High sensitivity - catches everything, more false positives",
+      "0.5": "Balanced - recommended for testing",
+      "0.7": "High precision - fewer false positives, may miss some wake words",
+      "0.9": "Very conservative - only very confident detections"
+    },
+    
+    "microphone_tips": [
+      "Speak clearly and at normal volume",
+      "Position microphone 1-2 feet away",
+      "Minimize background noise",
+      "Say 'hey kuku' naturally during the recording",
+      "Recording will save to temp_recording.wav"
+    ]
+  }
+}

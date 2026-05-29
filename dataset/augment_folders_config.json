@@ -1,0 +1,22 @@
+{
+  "input": {
+    "split_dir": "original_split",
+    "original_data_dir": "original_data",
+    "extra_negative_dirs": [
+      "speech_commands_dataset"
+    ]
+  },
+  "output": {
+    "output_dir": "dataset_split",
+    "clean_output": true
+  },
+  "augmentation": {
+    "augmentations_per_file": 30,
+    "sample_rate": 16000,
+    "background_noise_dir": "speech_commands_dataset/_background_noise_"
+  },
+  "split": {
+    "negative_ratio": 25,
+    "seed": 42
+  }
+}
